@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exemple commenté — trois dossiers complets</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.enc.ex{background:#F1F8F3;border-left-color:#2F7A4F}.enc.ex .t{color:#2F7A4F}
+.enc p,.situ p{margin:6px 0}.situ .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--vert);margin-bottom:6px}
+p.src,.src{font-size:13px;color:var(--gris-moyen)}
+h3{font-family:Georgia,"Times New Roman",serif;font-size:17px;color:var(--prune-fonce);margin:26px 0 8px}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">IOBSP Niveau 2 · Journée 10 <span>/</span> Le regroupement en pratique — Module 5</div><h1>Exemple commenté — trois dossiers complets</h1><p class="sous">Mercier, Nguyen, Boucher</p>
+</div></header>
+<div class="wrap">
+
+<p>Trois dossiers traités avec la même méthode : situation réelle, qualification, régime, balance, information. Le troisième ne doit pas aboutir — c'est pour cela qu'il vient en dernier.</p>
+<h2>Dossier 1 — M. et Mme Mercier</h2>
+<div class="situ"><span class="t">LA SITUATION</span><p>Mariés sous le régime légal, un enfant de 12 ans, locataires (loyer 690 €). Revenus <b>3 400 €</b>. Prêt auto signé par les deux (280 €, CRD 6 900 €) · renouvelable <b>de Madame seule</b> (215 €, CRD 4 800 €) · prêt personnel <b>de Madame seule</b> (305 €, CRD 9 200 €). Opération signée par les deux, sans hypothèque : IRA 150 €, frais 750 €, commission 1 150 €, <b>96 mois à 5,40 %</b>, mensualité <b>294,94 €</b>.</p></div>
+<table><thead><tr><th></th><th>Avant</th><th>Après</th></tr></thead><tbody>
+<tr><td><b>Taux d'endettement</b></td><td class="n">43,8 %</td><td class="n">29,0 %</td></tr>
+<tr><td><b>Reste à vivre (3 personnes)</b></td><td class="n">1 910 €</td><td class="n">2 415 €</td></tr>
+</tbody></table>
+<p>Montant financé : <b>22 950 €</b> ; coût total 294,94 × 96 = <b>28 314 €</b> ; TAEG ≈ 8,03 %, sous l'usure de sa catégorie (8,56 % au 4e trimestre 2026). <b>Régime de la consommation</b> : aucun crédit immobilier, aucune hypothèque. <b>Le point de droit</b> : deux crédits de Madame seule n'engageaient que ses biens propres et ses revenus — signé par les deux, le regroupement <b>étend le gage</b> aux biens communs. <b>Monsieur doit comprendre ce qu'il signe.</b></p>
+<h2>Dossier 2 — M. et Mme Nguyen</h2>
+<div class="situ"><span class="t">LA SITUATION</span><p>Mariés, deux enfants, <b>propriétaires</b> (maison 262 000 €, prêt soldé). Revenus <b>2 950 €</b>. Quatre crédits à la consommation : 1 210 €/mois, 37 870 € restant à payer. Opération <b>garantie par une hypothèque</b> : IRA 240 €, frais 900 €, garantie 1 750 €, commission 1 200 €, <b>240 mois à 3,60 %</b>, mensualité <b>228,72 €</b>.</p></div>
+<div class="enc al"><span class="t">LE PIÈGE DE LA JOURNÉE 8</span><p>Que des crédits à la consommation — mais une <b>hypothèque</b> : <b>régime du crédit immobilier</b> quel que soit l'objet (art. L. 314-12). <b>On ne calcule pas la part des crédits immobiliers.</b></p></div>
+<p>Endettement de 41,0 % à 7,8 % ; reste à vivre de 1 740 € à 2 721 €. Montant financé <b>39 090 €</b> ; coût total 228,72 × 240 = <b>54 893 €</b>, soit <b>17 023 € de plus</b> — et <b>vingt ans</b> pour des dettes de consommation. TAEG ≈ 4,91 % hors assurance, sous le seuil des crédits immobiliers de vingt ans et plus (5,40 %) : <b>à revérifier assurance comprise</b>. À dire : le logement, jusque-là hors de cause, <b>entre dans la garantie</b>.</p>
+<h2>Dossier 3 — Mme Boucher</h2>
+<div class="situ"><span class="t">LA SITUATION</span><p>Séparée, un enfant de 8 ans, locataire (loyer 610 €). Revenus <b>1 920 €</b>. Cinq crédits : <b>1 140 €</b>/mois. Charges courantes ≈ 390 €. <b>Trois échéances impayées</b>, une <b>mise en demeure</b>, un découvert permanent de 850 €. « Il me faut une solution avant la fin du mois. »</p></div>
+<table><thead><tr><th>Calcul</th><th>Résultat</th></tr></thead><tbody>
+<tr><td>(1 140 + 610) ÷ 1 920</td><td class="n"><b>91,1 %</b></td></tr>
+<tr><td>1 920 − 1 750 − 390</td><td class="n"><b>− 220 €</b></td></tr>
+</tbody></table>
+<div class="enc ex"><span class="t">ON NE MONTE PAS, ON ORIENTE</span><p>Situation irrémédiablement compromise : une opération retarderait l'échéance en augmentant le coût. <b>Orienter</b> vers la commission de surendettement — et le dire : « Un regroupement allongerait vos remboursements sans régler les échéances en retard. La bonne démarche est un dossier auprès de la commission de surendettement ; je vous explique comment faire. »</p></div>
+
+</div>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</body></html>
